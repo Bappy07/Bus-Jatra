@@ -19,8 +19,15 @@ services:
         sync: false
       - key: ADMIN_EMAILS
         sync: false
+      # Set only for first Super Admin bootstrap, then remove/rotate.
       - key: ADMIN_SETUP_TOKEN
         sync: false
+      # Optional: Google OAuth (set both to enable).
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      # Optional: SSLCommerz online payments.
       - key: SSLCOMMERZ_STORE_ID
         sync: false
       - key: SSLCOMMERZ_STORE_PASSWORD

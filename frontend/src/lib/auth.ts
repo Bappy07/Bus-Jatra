@@ -5,9 +5,10 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { MongoClient } from "mongodb";
 import { isAdminEmail } from "@/lib/admin-setup";
 
-const MONGODB_URI = process.env.MONGODB_URI!;
-const BETTER_AUTH_SECRET = process.env.BETTER_AUTH_SECRET!;
-const BETTER_AUTH_URL = process.env.BETTER_AUTH_URL!;
+const MONGODB_URI = process.env.MONGODB_URI;
+const BETTER_AUTH_SECRET = process.env.BETTER_AUTH_SECRET;
+const BETTER_AUTH_URL = process.env.BETTER_AUTH_URL;
+const NEXT_PUBLIC_APP_URL = process.env.NEXT_PUBLIC_APP_URL;
 
 if (!MONGODB_URI) {
   throw new Error("MONGODB_URI is missing");
@@ -20,6 +21,10 @@ if (!BETTER_AUTH_SECRET) {
 if (!BETTER_AUTH_URL) {
   throw new Error("BETTER_AUTH_URL is missing");
 }
+
+const trustedOrigins = Array.from(
+  new Set([BETTER_AUTH_URL, NEXT_PUBLIC_APP_URL].filter((v): v is string => Boolean(v)))
+);
 
 const globalForMongo = globalThis as typeof globalThis & {
   betterAuthMongoClient?: MongoClient;
@@ -80,5 +85,5 @@ export const auth = betterAuth({
         }
       : undefined,
 
-  trustedOrigins: [BETTER_AUTH_URL],
+  trustedOrigins,
 });
