@@ -59,8 +59,8 @@ Required:
 
 - `MONGODB_URI` - MongoDB connection string (include database name)
 - `BETTER_AUTH_SECRET` - long random secret
-- `BETTER_AUTH_URL` - app URL (e.g. `http://localhost:3000`)
-- `NEXT_PUBLIC_APP_URL` - same public app URL
+- `BETTER_AUTH_URL` - app URL (local: `http://localhost:3000`, production: `https://bus-jatra.onrender.com`)
+- `NEXT_PUBLIC_APP_URL` - same public app URL (local: `http://localhost:3000`, production: `https://bus-jatra.onrender.com`)
 - `ADMIN_EMAILS` - comma-separated Super Admin allowlist
 - `ADMIN_SETUP_TOKEN` - one-time token for first Super Admin bootstrap
 
@@ -79,6 +79,8 @@ npm run dev
 ```
 
 Open `http://localhost:3000`.
+
+Production deployment: `https://bus-jatra.onrender.com`
 
 ## Super Admin bootstrap
 

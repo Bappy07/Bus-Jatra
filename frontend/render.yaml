@@ -14,9 +14,9 @@ services:
       - key: BETTER_AUTH_SECRET
         generateValue: true
       - key: BETTER_AUTH_URL
-        sync: false
+        value: https://bus-jatra.onrender.com
       - key: NEXT_PUBLIC_APP_URL
-        sync: false
+        value: https://bus-jatra.onrender.com
       - key: ADMIN_EMAILS
         sync: false
       # Set only for first Super Admin bootstrap, then remove/rotate.

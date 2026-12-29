@@ -8,8 +8,9 @@ commit the resulting file.
 - `MONGODB_URI`: MongoDB Atlas connection string (include the database name).
 - `BETTER_AUTH_SECRET`: long random secret, different per environment.
 - `BETTER_AUTH_URL`: public HTTPS URL of this Next.js app; SSLCommerz callback
-  URLs are derived from it.
+  URLs are derived from it. **Production:** `https://bus-jatra.onrender.com`
 - `NEXT_PUBLIC_APP_URL`: same public URL, used by the browser auth client.
+  **Production:** `https://bus-jatra.onrender.com`
 - `ADMIN_EMAILS`: comma-separated server-side allowlist for Super Admins.
 - `ADMIN_SETUP_TOKEN`: one-time bootstrap token required to create the first
   Super Admin account. Remove or rotate it after setup; further admins can be
@@ -69,10 +70,16 @@ cannot claim privileged identities.
 
 ## Render deployment
 
-`render.yaml` is included. Create a Web Service from this repository, confirm the
-Node runtime, and populate the secret environment variables in Render's
-Environment page. Set `BETTER_AUTH_URL` and `NEXT_PUBLIC_APP_URL` to the final
-Render HTTPS URL. Health check: `GET /api/health`.
+Live production URL: `https://bus-jatra.onrender.com`
+
+`render.yaml` is included. Create/connect a Web Service from this repository,
+confirm the Node runtime, and populate the secret environment variables in
+Render's Environment page. Set:
+
+- `BETTER_AUTH_URL=https://bus-jatra.onrender.com`
+- `NEXT_PUBLIC_APP_URL=https://bus-jatra.onrender.com`
+
+Health check: `GET https://bus-jatra.onrender.com/api/health` (returns app + DB status).
 
 ## Security implemented
 
